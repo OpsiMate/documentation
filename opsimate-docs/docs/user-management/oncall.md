@@ -57,7 +57,8 @@ curl -X POST http://localhost:3001/api/v1/oncall/teams \
   -H "Content-Type: application/json" \
   -d '{ "name": "backend", "rotationIntervalDays": 7 }'
 
-curl -X PUT http://localhost:3001/api/v1/oncall/teams/1/members \
+# Use the id from the response above (data.team.id). Skip this step if the create failed.
+curl -X PUT http://localhost:3001/api/v1/oncall/teams/<teamId>/members \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{ "userIds": [3, 1, 2] }'
