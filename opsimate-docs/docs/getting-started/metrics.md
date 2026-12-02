@@ -32,6 +32,8 @@ scrape_configs:
 
 Use `credentials_file` instead of `credentials` to keep the token out of the config file. When `METRICS_TOKEN` is unset, leave out the `authorization` block.
 
+The target above works when Prometheus runs inside the same Compose network. If it runs anywhere else, replace `opsimate-backend` with a host Prometheus can reach - the machine running OpsiMate, or the backend's IP - and keep port `3001`.
+
 ## OpsiMate metrics
 
 There are 18 `opsimate_*` metrics.
@@ -46,7 +48,7 @@ There are 18 `opsimate_*` metrics.
 | `opsimate_firing_alerts_unread` | — | Firing alerts nobody has opened yet. |
 | `opsimate_oldest_firing_alert_age_seconds` | — | Age of the oldest firing alert, 0 when nothing is firing. |
 | `opsimate_resources` | `kind` = `users`, `integrations`, `dashboards`, `enrichment_rules`, `mute_policies`, `actions`, `oncall_teams` | How many of each are configured. |
-| `opsimate_event_loop_utilization` | — | Share of time (0-1) the server's event loop was busy since the previous scrape. Sustained 0.7 or more means requests are queueing. |
+| `opsimate_event_loop_utilization` | — | Share of time (0-1) the server's event loop was busy since the previous scrape. Sustained 0.7 or more means the single-core loop is saturated - work, whether requests or background jobs, is queueing behind compute and it is time to shed work or add processes. |
 
 ### Counters
 
