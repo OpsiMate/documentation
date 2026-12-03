@@ -8,7 +8,7 @@ sidebar_position: 1
 
 ## Try OpsiMate in playground mode
 
-Add `?playground` to an OpsiMate URL to explore the app without connecting it to your own system. If the URL already has a query string, append `&playground` instead (before any `#` fragment). In playground mode the client runs entirely against built-in mock data, so you can click through dashboards, alerts and settings freely - nothing you do is sent to a server.
+Add `?playground` to an OpsiMate URL, before any `#` fragment, to explore the app without connecting it to your own system. If the URL already has a query string, append `&playground` instead (also before any `#` fragment). In playground mode the client runs entirely against built-in mock data, so you can click through dashboards, alerts and settings freely - nothing you do is sent to a server.
 
 While the playground is active, a banner reads "You are currently inside playground" and offers two shortcuts for when you are ready for the real thing: **Book a demo** and **GitHub repo**.
 
