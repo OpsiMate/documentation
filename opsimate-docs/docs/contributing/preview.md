@@ -54,10 +54,10 @@ Before you open a pull request, build the site as it is published.
 2. Optional: Serve the built site to preview it.
 
    ```bash
-   npm run serve
+   npm run serve --workspace=opsimate-docs
    ```
 
-If the preview shows stale content, run `npm run clear` and start the server again.
+If the preview shows stale content, run `npm run clear --workspace=opsimate-docs` and start the server again.
 
 ## Use Docker
 
