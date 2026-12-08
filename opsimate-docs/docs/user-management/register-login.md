@@ -35,7 +35,7 @@ Everyone else gets an account in one of two ways:
 2. Enter your **username or email** and your password.
 3. Select **Login**.
 
-A wrong username, email or password gives **Invalid email or password**.
+A wrong username, email or password shows **Invalid username or password. Please check your credentials and try again.**
 
 <div style={{ display: 'flex', justifyContent: 'center', gap: '30px', margin: '30px 0', flexWrap: 'wrap' }}>
   <div style={{ textAlign: 'center' }}>
