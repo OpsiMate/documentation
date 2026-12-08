@@ -2,14 +2,14 @@
 sidebar_position: 10
 ---
 
-# Development
+# Local Development
 
 Learn how to set up and run the OpsiMate project locally for development.
 
 ## Prerequisites
 
 - **Node.js** (v18 or higher)
-- **npm** (v8 or higher)
+- **pnpm**
 - **Git**
 
 ## Getting Started
@@ -17,8 +17,8 @@ Learn how to set up and run the OpsiMate project locally for development.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/opsimate/opsimate.git
-cd opsimate
+git clone https://github.com/OpsiMate/OpsiMate.git
+cd OpsiMate
 ```
 
 ### 2. Install Dependencies
