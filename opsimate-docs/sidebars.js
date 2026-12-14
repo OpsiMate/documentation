@@ -65,6 +65,7 @@ const sidebars = {
       items: [
         'user-management/register-login',
         'user-management/admin-panel',
+        'user-management/oncall',
         'user-management/audit-logs',
         'user-management/ldap',
         'user-management/ai',
