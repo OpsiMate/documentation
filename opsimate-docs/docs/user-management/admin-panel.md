@@ -95,7 +95,7 @@ OpsiMate has four roles. They are enforced on the server, so a role's limits hol
 
 | Role | What it can do |
 | --- | --- |
-| **Admin** | Everything: manages users (add, change role, edit, reset password, delete), opens **Settings** and changes AI, LDAP, Callbacks, Data Retention and the silence reset schedule, permanently deletes resolved alerts (through the API only; the UI has no Delete button), and creates, edits and deletes on-call teams. |
+| **Admin** | Everything: manages users (add, change role, edit, reset password, delete), opens **Settings** and changes AI, LDAP, Callbacks, Data Retention, the silence reset schedule and the login session length, permanently deletes resolved alerts (through the API only; the UI has no Delete button), and creates, edits and deletes on-call teams. |
 | **Editor** | Works alerts — takes ownership, comments, silences, resolves and makes other alert changes — and sees the **Integrations** page. Cannot open Settings and cannot permanently delete resolved alerts. |
 | **Operation** | The same alert work as Editor, but the sidebar does not show the **Integrations** link. This is the only difference between the two roles. |
 | **Viewer** | Read-only. Any create, edit or delete is refused by the server. |

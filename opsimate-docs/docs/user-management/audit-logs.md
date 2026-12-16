@@ -25,6 +25,7 @@ Each entry has an action (`CREATE`, `UPDATE` or `DELETE`) and a resource type:
 | `SECRET` | Creating, updating or deleting a secret |
 | `AI` | Changing the AI settings |
 | `LDAP` | Changing the LDAP settings |
+| `SESSION` | Changing how long a login lasts (Settings → Users → Login session) |
 | `ROOT_CAUSE` | Rating a root cause, with or without a comment |
 | `USER` | A user resetting their password through the email link |
 
