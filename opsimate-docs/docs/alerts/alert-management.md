@@ -80,7 +80,7 @@ The **Comments** tab is a thread per alert: add a comment, and edit or delete yo
 
 On the **Active** view, tick rows to select them. Once every visible row is selected and more alerts match your filters, the bar offers **Select all N matching**, which extends the selection to **every alert that matches the current filters** — not just the page you can see.
 
-The selection bar then offers: **Assign Owner**, **Silence all**, **Unsilence all**, **Resolve**, **Comment**, and **Delete** (which applies to the selected rows only). **Silence all** appears only when none of the selected alerts is silenced, and **Unsilence all** only when all of them are; a mixed selection gets neither. **Clear selection** puts the table back to normal.
+The selection bar then offers: **Assign Owner**, **Silence all**, **Unsilence all**, **Resolve**, and **Comment**. There is no bulk **Delete**: permanently deleting alerts is an admin-only API operation, see [Resolved Alerts](./archived-alerts.md#permanently-delete-a-resolved-alert). **Silence all** appears only when none of the selected alerts is silenced, and **Unsilence all** only when all of them are; a mixed selection gets neither. **Clear selection** puts the table back to normal.
 
 ## Silencing and Resolving Alerts
 

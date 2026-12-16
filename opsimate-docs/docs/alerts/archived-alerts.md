@@ -36,7 +36,7 @@ The API does the same with `PATCH /api/v1/alerts/resolved/{id}/unresolve`.
 
 ## Permanently Delete a Resolved Alert
 
-An admin can permanently delete a resolved alert, from the **Resolved** tab or with `DELETE /api/v1/alerts/resolved/{id}`. This can't be undone.
+An admin can permanently delete a resolved alert with `DELETE /api/v1/alerts/resolved/{id}`. This can't be undone, and the alert's history and comments go with it, so the UI does not offer it: the **Resolved** tab and the details panel have no Delete button.
 
 ## Data Retention
 
