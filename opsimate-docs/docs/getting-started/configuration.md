@@ -64,6 +64,7 @@ A fully commented file, including the mailer and directory-login sections, ships
 | `mailer` | `enabled: false` | Email settings; see the SMTP section below. |
 | `ldap` | disabled | Directory login; see below. |
 | `login.default_email_domain` | `LOGIN_DEFAULT_EMAIL_DOMAIN`, else unset | Lets people sign in with a bare name: with `company.com`, `dana` signs in as `dana@company.com`. A leading `@` is ignored and the value is lower-cased. The same domain completes a bare `owner` name sent by an integration. Unset means login takes the full email only. |
+| `auth.session_ttl` | `AUTH_SESSION_TTL`, else `7h` | How long a login lasts before the person has to sign in again: `<number><s\|m\|h\|d>` (`7h`, `45m`, `2d`) or a bare number of seconds. One shift by default, so a shared workstation does not carry one operator's session into the next shift. Read at startup, so restart after changing it; an unusable value is logged once and `7h` is used. See [Login session](#login-session). |
 
 The defaults in the table are the ones a plain checkout falls back to. [default-config.yml](https://github.com/OpsiMate/OpsiMate/blob/main/default-config.yml), which the containers start from, puts `database.path` and `security.private_keys_path` under `/app/data/...` instead, because the database and the keys have to sit on mounted volumes to survive a restart.
 
@@ -78,10 +79,26 @@ These are read regardless of which mode you are in:
 | `JWT_SECRET` | Signs login sessions. **Required**: the server refuses to start unless it is set to a private value of at least 32 bytes (`openssl rand -hex 32`). There is no fallback since 0.1.9; the installer writes one into `.env`, and Helm takes it from `secrets.jwtSecret`. Keep the same value across restarts and upgrades, because changing it signs everyone out. |
 | `ENCRYPTION_KEY` | Encrypts the credentials stored for integrations. In production (`NODE_ENV=production`) the server logs a warning at every boot when it is unset, because stored credentials are then protected by the same kind of public fallback. The server keeps running rather than refusing to start, so existing deployments can rotate the key on their own schedule. |
 | `LOGIN_DEFAULT_EMAIL_DOMAIN` | Default domain for login names typed without `@`; see `login.default_email_domain` above. Read in both modes, but a `login.default_email_domain` value in the loaded file wins over it. |
+| `AUTH_SESSION_TTL` | How long a login lasts; see `auth.session_ttl` above. Read in both modes and wins over the file. |
 | `METRICS_TOKEN` | Optional bearer token for the Prometheus `GET /metrics` endpoint. Unset means `/metrics` is open; set means scrapers must send `Authorization: Bearer <token>`. |
 | `API_DOCS_ENABLED` | Set to `false` to turn off the [API reference](api-reference.md) at `/api/docs/` and `/api/openapi.json`. Any other value, or unset, leaves it on. |
 
 The SMTP variables (`EMAIL_ENABLED`, `SMTP_*`, `APP_BASE_URL`) are listed with the mailer below, and apply only when no configuration file is loaded.
+
+## Login session
+
+A login is valid for **7 hours** by default, one shift. Operators often share a workstation, and a longer session means the next shift keeps working under the previous operator's account, with every action attributed to the wrong person.
+
+Five minutes before the session ends, the app shows a toast ("Your session ends in 5 minutes") so a half-written comment can be saved. When it ends, the person is taken to the login page, which says "Your session expired. Please log in again." and, after signing in, returns them to the page they were on.
+
+To change the length, add an `auth` section to the configuration file or set `AUTH_SESSION_TTL`:
+
+```yaml
+auth:
+  session_ttl: 12h # <number><s|m|h|d>, or a bare number of seconds
+```
+
+The environment variable wins over the file. The configuration is read when the server starts, so restart it after a change; logins from then on get the new length, and sessions already issued keep the length they were given. An unusable value (`0`, `soon`, `1.5h`) is logged once at the first login and the default is used.
 
 ## Directory login (LDAP)
 
