@@ -64,7 +64,7 @@ A fully commented file, including the mailer and directory-login sections, ships
 | `mailer` | `enabled: false` | Email settings; see the SMTP section below. |
 | `ldap` | disabled | Directory login; see below. |
 | `login.default_email_domain` | `LOGIN_DEFAULT_EMAIL_DOMAIN`, else unset | Lets people sign in with a bare name: with `company.com`, `dana` signs in as `dana@company.com`. A leading `@` is ignored and the value is lower-cased. The same domain completes a bare `owner` name sent by an integration. Unset means login takes the full email only. |
-| `auth.session_ttl` | `AUTH_SESSION_TTL`, else `7h` | How long a login lasts before the person has to sign in again: `<number><s\|m\|h\|d>` (`7h`, `45m`, `2d`) or a bare number of seconds. One shift by default, so a shared workstation does not carry one operator's session into the next shift. Applies to the next login; an unusable value is logged once and `7h` is used. See [Login session](#login-session). |
+| `auth.session_ttl` | `AUTH_SESSION_TTL`, else `7h` | How long a login lasts before the person has to sign in again: `<number><s\|m\|h\|d>` (`7h`, `45m`, `2d`) or a bare number of seconds. One shift by default, so a shared workstation does not carry one operator's session into the next shift. Read at startup, so restart after changing it; an unusable value is logged once and `7h` is used. See [Login session](#login-session). |
 
 The defaults in the table are the ones a plain checkout falls back to. [default-config.yml](https://github.com/OpsiMate/OpsiMate/blob/main/default-config.yml), which the containers start from, puts `database.path` and `security.private_keys_path` under `/app/data/...` instead, because the database and the keys have to sit on mounted volumes to survive a restart.
 
@@ -98,7 +98,7 @@ auth:
   session_ttl: 12h # <number><s|m|h|d>, or a bare number of seconds
 ```
 
-The environment variable wins over the file. The new length applies to the next login; sessions already issued keep the length they were given. An unusable value (`0`, `soon`, `1.5h`) is logged once at the first login and the default is used.
+The environment variable wins over the file. The configuration is read when the server starts, so restart it after a change; logins from then on get the new length, and sessions already issued keep the length they were given. An unusable value (`0`, `soon`, `1.5h`) is logged once at the first login and the default is used.
 
 ## Directory login (LDAP)
 
