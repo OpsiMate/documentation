@@ -14,6 +14,7 @@ const sidebars = {
       label: 'Get Started',
       collapsed: true,
       items: [
+        'getting-started/playground',
         'getting-started/deploy',
         'getting-started/configuration',
         'getting-started/system-requirements',
@@ -63,6 +64,7 @@ const sidebars = {
       items: [
         'user-management/register-login',
         'user-management/admin-panel',
+        'user-management/oncall',
         'user-management/audit-logs',
         'user-management/ldap',
         'user-management/ai',
