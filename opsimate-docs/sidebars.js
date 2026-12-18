@@ -17,6 +17,7 @@ const sidebars = {
         'getting-started/playground',
         'getting-started/deploy',
         'getting-started/configuration',
+        'getting-started/metrics',
         'getting-started/system-requirements',
       ],
     },
