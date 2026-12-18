@@ -8,8 +8,8 @@ Learn how to set up and run the OpsiMate project locally for development.
 
 ## Prerequisites
 
-- **Node.js** (v18 or higher)
-- **pnpm**
+- **Node.js** 26 (the version OpsiMate's CI and Docker images use)
+- **pnpm** 9 (run `corepack enable` to get the version pinned in `package.json`)
 - **Git**
 
 ## Getting Started
