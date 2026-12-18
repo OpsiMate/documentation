@@ -36,7 +36,7 @@ The target above works when Prometheus runs inside the same Compose network. If 
 
 ## OpsiMate metrics
 
-There are 18 `opsimate_*` metrics.
+There are 19 `opsimate_*` metrics.
 
 ### Gauges
 
@@ -48,7 +48,7 @@ There are 18 `opsimate_*` metrics.
 | `opsimate_firing_alerts_unread` | — | Firing alerts nobody has opened yet. |
 | `opsimate_oldest_firing_alert_age_seconds` | — | Age of the oldest firing alert, 0 when nothing is firing. |
 | `opsimate_resources` | `kind` = `users`, `integrations`, `dashboards`, `enrichment_rules`, `mute_policies`, `actions`, `oncall_teams` | How many of each are configured. |
-| `opsimate_event_loop_utilization` | — | Share of time (0-1) the server's event loop was busy since the previous scrape. Sustained 0.7 or more means the single-core loop is saturated - work, whether requests or background jobs, is queueing behind compute and it is time to shed work or add processes. |
+| `opsimate_event_loop_utilization` | — | Share of time (0-1) the server's event loop was busy since the previous scrape. A sustained 0.7 or more is a sign of pressure on the single-core loop, from requests or from background jobs. Check request latency (`opsimate_http_request_duration_seconds`) next to see whether requests are actually slowed down. |
 
 ### Counters
 
@@ -62,6 +62,7 @@ There are 18 `opsimate_*` metrics.
 | `opsimate_callbacks_sent_total` | `event` (callback event, e.g. `silenced`, `resolved`, `action_run`), `outcome` = `success`, `error`, `dropped` | Alert callback deliveries. `error` is counted once, after retries; `dropped` means the callback's queue was full. |
 | `opsimate_bulk_actions_total` | `action` = `silence`, `unsilence`, `resolve`, `assignOwner`, `comment` | Bulk requests, one per request whatever its size. |
 | `opsimate_bulk_alerts_affected_total` | `action` | Alerts actually changed by bulk requests. |
+| `opsimate_alert_comments_cleared_total` | — | Alert comments deleted by the daily reset. |
 
 ### Histograms
 
@@ -69,7 +70,7 @@ There are 18 `opsimate_*` metrics.
 | --- | --- | --- |
 | `opsimate_http_request_duration_seconds` | `method`, `route`, `status_code` | Request duration. `route` is the route pattern (e.g. `/api/v1/alerts/:id/silence`), never the raw URL. Requests that match no route share `route="unmatched"`. |
 | `opsimate_ingest_batch_size` | — | Alerts written per ingest batch. Buckets 1, 2, 5, 10, 25, 50, 100, 250, 500. |
-| `opsimate_snapshot_compute_duration_seconds` | `list` = `active`, `resolved` | Time to rebuild the full alert list the UI reads. |
+| `opsimate_snapshot_compute_duration_seconds` | `list` = `active`, `resolved`, `resolved_archive` | Time to rebuild the full alert list the UI reads. |
 
 :::note There is no `muted` state
 "Firing" in these metrics means "not silenced", so `opsimate_alerts{state="firing"}`, `opsimate_firing_alerts_unassigned`, `opsimate_firing_alerts_unread` and `opsimate_oldest_firing_alert_age_seconds` include alerts that a mute policy currently mutes. That is on purpose: muting is worked out when the alert list is read, not stored, so a scrape doesn't evaluate it. The UI shows muted alerts separately, but the metrics never will.
