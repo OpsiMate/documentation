@@ -19,7 +19,6 @@ const sidebars = {
         'getting-started/configuration',
         'getting-started/metrics',
         'getting-started/system-requirements',
-        'getting-started/api-reference',
       ],
     },
     {
@@ -77,7 +76,26 @@ const sidebars = {
       type: 'category',
       label: 'Develop',
       collapsed: true,
-      items: ['development', 'alerts/root-cause-api'],
+      items: ['getting-started/api-reference', 'alerts/root-cause-api'],
+    },
+    {
+      type: 'category',
+      label: 'Reference',
+      collapsed: true,
+      items: [
+        'development',
+        {
+          type: 'category',
+          label: 'Contributing Guide',
+          collapsed: true,
+          link: { type: 'doc', id: 'contributing/index' },
+          items: [
+            'contributing/add-docs',
+            'contributing/preview',
+            'contributing/style-guide',
+          ],
+        },
+      ],
     },
   ],
 };
