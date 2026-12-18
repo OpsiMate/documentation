@@ -112,7 +112,7 @@ The defaults are chosen to make a first run easy, not to be left in place:
 - **`JWT_SECRET`** is required: the backend refuses to start without a private value of at least 32 bytes. The installer generates one into `.env`; Compose by hand and Helm need it set as shown on this page. Back it up: changing it signs everyone out.
 - Set **`ENCRYPTION_KEY`** in the backend's environment. It falls back to a placeholder value published in this repository if you don't set it, which means anyone with the repository can read stored integration credentials.
 - Change **`security.api_token`** in `config.yml` from `opsimate` — it is the shared token every monitoring tool sends with its webhook. On Helm, set `api_token` under `security` in `config.configYml`; `secrets.apiToken` is ignored because the chart loads a config file.
-- The API also exposes `GET /metrics`; set **`METRICS_TOKEN`** if that endpoint should not be open.
+- The API also exposes `GET /metrics`; set **`METRICS_TOKEN`** if that endpoint should not be open. See [Prometheus metrics](metrics.md).
 
 Details in the [configuration guide](configuration).
 :::
