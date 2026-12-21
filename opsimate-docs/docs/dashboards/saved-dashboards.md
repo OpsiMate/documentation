@@ -12,11 +12,11 @@ A saved dashboard includes:
 - **Visible columns, column order, and column widths**
 - **Group by**
 - **Time range** (presets like "Last 24 hours" stay rolling; only a custom range keeps fixed dates)
-- **Toolbar toggles**: Split by owner and Severity colors
+- **Display options**: Split by owner and Severity colors (in the toolbar's **Display** menu)
 
 :::note
 - **Tags** are not part of a save; they are managed per row on the Dashboards page.
-- The **Expand rows** toggle is not saved (it is a per-browser setting).
+- **Expand rows** (also in the **Display** menu) is not saved (it is a per-browser setting).
 :::
 
 <div style={{textAlign: 'center', margin: '30px 0'}}>
