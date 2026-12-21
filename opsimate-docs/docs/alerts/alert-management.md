@@ -37,7 +37,7 @@ The filters you set are also what a [saved dashboard](../dashboards/saved-dashbo
 
 For a NOC wallboard, or when the table needs every pixel: the expand icon at the right end of the toolbar (or the **F** key, when you are not typing in a field) hides everything but the toolbar and the table — the navigation sidebar, the dashboard header and the filter panel go away. Filters you set stay applied; only the panel is hidden. Clicking a row still opens the details panel.
 
-The page asks the browser for its own full screen at the same time, so pressing **Esc** (or the browser's own control) brings everything back at once; the same icon, now a collapse glyph, does too. The choice is remembered per browser, so a wallboard that reloads comes back in full screen.
+The page also asks the browser for its own full screen, so the browser's toolbars go too. To leave: the same icon (now a collapse glyph), **F**, or **Esc** with nothing open — if the browser is still in its full screen, the first Esc leaves that and the next one leaves the mode. Closing a dialog or a menu with Esc never leaves it. The choice is remembered per browser, so a wallboard that reloads comes back in full screen.
 
 ## Grouping
 
