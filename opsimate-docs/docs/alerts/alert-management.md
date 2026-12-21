@@ -33,6 +33,12 @@ An alert's own status is shown in its row: **Firing**, **Silenced until …**, o
 
 The filters you set are also what a [saved dashboard](../dashboards/saved-dashboards.md) stores, and what bulk **select all matching** acts on.
 
+## Full screen
+
+For a NOC wallboard, or when the table needs every pixel: **Full screen** in the toolbar hides everything but the toolbar and the table — the navigation sidebar, the dashboard header and the filter panel go away. Filters you set stay applied; only the panel is hidden. Clicking a row still opens the details panel.
+
+The page asks the browser for its own full screen at the same time, so pressing **Esc** (or the browser's own control) brings everything back at once; the toolbar button, which now reads **Exit full screen**, does the same. The choice is remembered per browser, so a wallboard that reloads comes back in full screen.
+
 ## Grouping
 
 **Group by** organises the table into expandable groups. You group by the **columns shown in the table** — status, severity, source integration, alert name, owner, or any tag column — not by arbitrary fields inside the alert payload. Add a column to the table first if it isn't there.
