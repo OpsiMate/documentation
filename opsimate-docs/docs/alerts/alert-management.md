@@ -37,7 +37,7 @@ The filters you set are also what a [saved dashboard](../dashboards/saved-dashbo
 
 One row above the table, in two halves. On the left, what you are looking at: the view (**Active**, **Resolved** or **All**, each with its count) with **Silenced** beside it, which shows or hides silenced alerts and carries their count; then the search box and the time filter. On the right, how it is shown: the **Display** menu holds **Split by owner** (Active view only), **Severity colors** and **Expand rows** — the menu stays open while you set several, and the button shows how many are on. Next to it are three icons: **Fit columns to content**, **Export CSV** and **Full screen**.
 
-**Export CSV** writes the table as you see it: the columns you have visible, in their order, with the same header labels and the same words in each cell — badge labels for type, severity, fix and status, the owner's name, full timestamps, and a tag shown as its own column as its own column. Hidden columns stay out of the file. It exports the selected rows when some are ticked, otherwise the rows loaded in the current view.
+**Export CSV** writes the table as you see it: the columns you have visible, in their order, with the same header labels and the same words in each cell — badge labels for type, severity, fix and status, the owner's name, and a tag shown as its own column as its own column. Dates are the one exception: they are written as ISO timestamps (`2026-12-01T10:00:00.000Z`) rather than the screen's local format, so the file reads the same on any machine and sorts correctly in a spreadsheet. Hidden columns stay out of the file. It exports the selected rows when some are ticked, otherwise the rows loaded in the current view.
 
 ## Full screen
 
