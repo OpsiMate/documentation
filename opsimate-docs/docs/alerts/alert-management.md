@@ -47,8 +47,8 @@ The expression grammar:
 | Part | Written as |
 | --- | --- |
 | Condition | `field = "value"`, `field != "value"`, `field contains "text"`, `field not contains "text"`, `field starts with "text"`, `field exists`, `field not exists` |
-| Fields | `alertName`, `summary`, `status`, `severity`, `type`, `owner`, `lastComment`, or any tag key written bare (`site`) or as `tag.site` |
-| Combining | `AND`, `OR`, `NOT`, and parentheses; `&&`, `||` and `!` work too |
+| Fields | `alertName`, `summary`, `status`, `severity`, `type`, `owner`, `lastComment`, or any tag key written bare (`site`) or as `tag.site`. Built-in names win: a tag that happens to be called `status` or `type` must be written `tag.status` |
+| Combining | `AND`, `OR`, `NOT`, and parentheses; `&&`, `\|\|` and `!` work too |
 | Values | Quote them when they contain spaces or punctuation; a bare word is fine otherwise. Matching is case-insensitive |
 
 For example, alerts from the `shark` application in Japan but not Israel, whose name mentions either of two tickets:
