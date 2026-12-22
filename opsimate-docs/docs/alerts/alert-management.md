@@ -25,13 +25,40 @@ An alert's own status is shown in its row: **Firing**, **Silenced until …**, o
 
 **Search.** The search box matches alert name, status, summary, tags, the latest comment, and the integration the alert came from. It runs on the server as you type.
 
-**AI search.** When an admin has enabled AI, a sparkle button appears next to the search box. Switch to it, describe what you want in plain language ("critical CPU alerts from the last two hours owned by nobody"), and press **Apply** — OpsiMate turns that into real filters, search text and a time range, and replaces your current view with them. The button only appears when AI is enabled with an API key and model ID configured; otherwise use search and filters. **Filters applied** confirms what happened.
+**AI search.** When an admin has enabled AI, a sparkle button appears next to the search box. Switch to it, describe what you want in plain language ("critical CPU alerts from the last two hours owned by nobody"), and press **Apply** — OpsiMate turns that into real filters, search text, a time range and, when the request needs it, an [advanced filter](#advanced-filter), and replaces your current view with them. The button only appears when AI is enabled with an API key and model ID configured; otherwise use search and filters. **Filters applied** confirms what happened.
 
 **Filter panel.** **Filters** opens a panel with a section per field: **Status**, **Severity**, **Type**, **Alert Name**, **Owner**, and one section for each tag key. Each value shows how many alerts match it. Pick values to include them (**Filter**) or exclude them (**Filter out**, shown as `≠` on the active chip), load more values with **Load 5 more...**, and clear everything with **Reset all filters**.
 
 **Time filter.** The time button (default **All time**) narrows the list to a window: a **Quick** preset from "Last 1 minute" up to "Last 7 days", or a **Custom** From/To range.
 
 The filters you set are also what a [saved dashboard](../dashboards/saved-dashboards.md) stores, and what bulk **select all matching** acts on.
+
+### Advanced filter
+
+The filter panel combines its values in one fixed way: values of the same field are ORed, fields are ANDed. When you need something else — an OR across different fields, "contains" on the alert name, or a condition that only holds together with another — use the **Advanced filter** row at the top of the panel. It opens a dialog with two views of one expression:
+
+- **Builder.** Groups of conditions. Each group matches **all** (AND) or **any** (OR) of its items; an item is a condition (field, operator, value) or another group. **NOT** on a condition or a group negates it. **Reads as** shows the resulting expression as you build it.
+- **Text.** The same expression as text, for those who prefer typing or want to paste one. It is checked as you type; an expression that does not parse says where it broke and cannot be applied. **Format** rewrites it in the canonical form.
+
+Switching tabs converts between the two. **Apply** sets the filter; **Clear filter** removes it.
+
+The expression grammar:
+
+| Part | Written as |
+| --- | --- |
+| Condition | `field = "value"`, `field != "value"`, `field contains "text"`, `field not contains "text"`, `field starts with "text"`, `field exists`, `field not exists` |
+| Fields | `alertName`, `summary`, `status`, `severity`, `type`, `owner`, `lastComment`, or any tag key written bare (`site`) or as `tag.site` |
+| Combining | `AND`, `OR`, `NOT`, and parentheses; `&&`, `||` and `!` work too |
+| Values | Quote them when they contain spaces or punctuation; a bare word is fine otherwise. Matching is case-insensitive |
+
+For example, alerts from the `shark` application in Japan but not Israel, whose name mentions either of two tickets:
+
+```text
+(application = "shark" AND site = "japan" AND NOT site = "israel")
+  AND (alertName contains "1234" OR alertName contains "213")
+```
+
+While an advanced filter is set it counts as one filter in the panel, with its own clear button, and a strip above the table shows it (**Clear advanced filter** removes it). It applies on top of the panel filters, the search and the time window; the panel's value counts reflect it. It saves with the dashboard like the other filters, **select all matching** respects it, and **Reset all filters** clears it with the rest. AI search can also produce one when the request cannot be said with plain filters.
 
 ## The toolbar
 
