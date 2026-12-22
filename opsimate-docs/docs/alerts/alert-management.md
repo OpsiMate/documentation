@@ -35,7 +35,7 @@ The filters you set are also what a [saved dashboard](../dashboards/saved-dashbo
 
 ## The toolbar
 
-One row above the table, in two halves. On the left, what you are looking at: the view (**Active**, **Resolved** or **All**, each with its count), the search box, the time filter and **Silenced**, which shows or hides silenced alerts and carries their count. On the right, how it is shown: the **Display** menu holds **Split by owner** (Active view only), **Severity colors** and **Expand rows** — the menu stays open while you set several, and the button shows how many are on. Next to it are three icons: **Fit columns to content**, **Export CSV** and **Full screen**.
+One row above the table, in two halves. On the left, what you are looking at: the view (**Active**, **Resolved** or **All**, each with its count) with **Silenced** beside it, which shows or hides silenced alerts and carries their count; then the search box and the time filter. On the right, how it is shown: the **Display** menu holds **Split by owner** (Active view only), **Severity colors** and **Expand rows** — the menu stays open while you set several, and the button shows how many are on. Next to it are three icons: **Fit columns to content**, **Export CSV** and **Full screen**.
 
 ## Full screen
 
