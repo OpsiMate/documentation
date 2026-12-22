@@ -37,6 +37,8 @@ The filters you set are also what a [saved dashboard](../dashboards/saved-dashbo
 
 One row above the table, in two halves. On the left, what you are looking at: the view (**Active**, **Resolved** or **All**, each with its count) with **Silenced** beside it, which shows or hides silenced alerts and carries their count; then the search box and the time filter. On the right, how it is shown: the **Display** menu holds **Split by owner** (Active view only), **Severity colors** and **Expand rows** — the menu stays open while you set several, and the button shows how many are on. Next to it are three icons: **Fit columns to content**, **Export CSV** and **Full screen**.
 
+**Export CSV** writes the table as you see it: the columns you have visible, in their order, with the same header labels and the same words in each cell — badge labels for type, severity, fix and status, the owner's name, full timestamps, and a tag shown as its own column as its own column. Hidden columns stay out of the file. It exports the selected rows when some are ticked, otherwise the rows loaded in the current view.
+
 ## Full screen
 
 For a NOC wallboard, or when the table needs every pixel: the expand icon at the right end of the toolbar (or the **F** key, when you are not typing in a field) hides everything but the toolbar and the table — the navigation sidebar, the dashboard header and the filter panel go away. Filters you set stay applied; only the panel is hidden. Clicking a row still opens the details panel.
