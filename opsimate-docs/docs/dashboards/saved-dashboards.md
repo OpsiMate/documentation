@@ -8,7 +8,7 @@ Saved Dashboards lets you store and reuse a dashboard configuration so you can q
 
 A saved dashboard includes:
 - **Name and description**
-- **Filters (sidebar) and search query**
+- **Filters (sidebar), advanced filter and search query**
 - **Visible columns, column order, and column widths**
 - **Group by**
 - **Time range** (presets like "Last 24 hours" stay rolling; only a custom range keeps fixed dates)
