@@ -24,7 +24,7 @@ Six sources have a card on the **Integrations** page, each with its own setup di
 | [Zabbix](/docs/integrations/zabbix) | Problems and recoveries pushed by a media type | `POST /api/v1/alerts/custom/zabbix` |
 | [Custom Webhook](/docs/integrations/custom-alerts) | Anything that can `POST` JSON — your own scripts, or a pipeline such as [Vector](/docs/integrations/vector) | `POST /api/v1/alerts/custom` |
 
-Every endpoint takes your API token as a query parameter (`?api_token=…`; an `x-api-token` header works too). The setup dialog shows the full URL for your installation with a **Copy** button, so you never have to assemble it by hand.
+Every endpoint takes your API token as a query parameter (`?api_token=…`; an `x-api-token` header works too). The setup dialog shows the full URL for your installation with a **Copy** button, so you never have to assemble it by hand — but the copied URL carries the literal placeholder `{your_api_token}` in place of the token. The dialog flags it as **Important**: replace that placeholder with your server's token before you use the URL.
 
 :::note Coming soon
 **Coralogix** appears on the Integrations page with a **Coming Soon** badge. It cannot be configured yet — its card is there so you can see what is planned.
@@ -39,7 +39,7 @@ The **Integrations** page is available to **Admin** and **Editor** users — it 
 1. Click **Integrations** in the left sidebar.
 2. Find your tool's card. You can search by name or description, or narrow the list with the category badges above it.
 3. Click **Configure**. A setup dialog opens with your **webhook URL** and a **Copy** button, followed by the steps for that tool.
-4. Paste the URL into your monitoring tool, then follow the source's page below for the rest of the setup.
+4. If your tool takes a webhook URL, replace the `{your_api_token}` placeholder in the copied URL with your token, then paste it in. Two setups do not: Uptime Kuma's built-in **OpsiMate** notification type and the imported Zabbix media type ask for the OpsiMate server address and the token as two separate fields. For those, follow the source's page below instead of pasting the URL.
 
 <div class="image-container">
   <img src="/img/adding-grafana-integration.png" alt="Grafana integration setup dialog in OpsiMate" className="doc-image" />
