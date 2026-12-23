@@ -50,7 +50,7 @@ The expression grammar:
 | Fields | `alertName`, `summary`, `status`, `severity`, `type`, `owner`, `lastComment`, or any tag key written bare (`site`) or as `tag.site`. Built-in names win: a tag that happens to be called `status` or `type` is written `tag.status` or quoted, `"status"`. A quoted name is always the tag with exactly that key |
 | Combining | `AND`, `OR`, `NOT`, and parentheses; `&&`, `\|\|` and `!` work too |
 | Values | Quote them when they contain spaces or punctuation; a bare word is fine otherwise. Matching is case-insensitive |
-| Size | Up to 5,000 characters and 200 conditions; the Text tab says where an expression goes over |
+| Size | Up to 5,000 characters, 200 conditions and 12 KB once URL-encoded (symbols and non-ASCII characters cost more bytes); the Text tab says which limit an expression hit |
 
 For example, alerts from the `shark` application in Japan but not Israel, whose name mentions either of two tickets:
 
@@ -58,6 +58,10 @@ For example, alerts from the `shark` application in Japan but not Israel, whose 
 (application = "shark" AND site = "japan" AND NOT site = "israel")
   AND (alertName contains "1234" OR alertName contains "213")
 ```
+
+:::note Behind a reverse proxy
+The expression travels in the URL of every alert query. The OpsiMate server accepts request headers up to 32 KB, but a proxy in front may not: ingress-nginx and nginx default to an 8 KB request line. For long filters set `large-client-header-buffers: "4 16k"` in the ingress-nginx controller ConfigMap (Helm: `controller.config`), or `large_client_header_buffers 4 16k;` in a standalone nginx.
+:::
 
 While an advanced filter is set it counts as one filter in the panel, with its own clear button, and a strip above the table shows it (**Clear advanced filter** removes it). It applies on top of the panel filters, the search and the time window; the panel's value counts reflect it. It saves with the dashboard like the other filters, **select all matching** respects it, and **Reset all filters** clears it with the rest. AI search can also produce one when the request cannot be said with plain filters.
 
