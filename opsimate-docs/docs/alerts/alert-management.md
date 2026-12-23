@@ -50,6 +50,7 @@ The expression grammar:
 | Fields | `alertName`, `summary`, `status`, `severity`, `type`, `owner`, `lastComment`, or any tag key written bare (`site`) or as `tag.site`. Built-in names win: a tag that happens to be called `status` or `type` is written `tag.status` or quoted, `"status"`. A quoted name is always the tag with exactly that key |
 | Combining | `AND`, `OR`, `NOT`, and parentheses; `&&`, `\|\|` and `!` work too |
 | Values | Quote them when they contain spaces or punctuation; a bare word is fine otherwise. Matching is case-insensitive |
+| Size | Up to 5,000 characters and 200 conditions; the Text tab says where an expression goes over |
 
 For example, alerts from the `shark` application in Japan but not Israel, whose name mentions either of two tickets:
 
