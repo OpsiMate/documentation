@@ -56,7 +56,7 @@ The OpsiMate repository ships an official-style Zabbix media type: [`infrastruct
    | `opsimate_token` | The value of your server's `API_TOKEN` (default `opsimate`). Sent as the `x-api-token` header, not in the URL. |
 
    `zabbix_url` defaults to the `{$ZABBIX.URL}` global macro; set that macro to your Zabbix frontend URL so alerts in OpsiMate link back to the problem.
-4. Enable the media type (it is imported disabled), then continue with [assigning it to a user](#step-4-assign-media-type-to-users) and [creating an action](#step-5-create-an-action) below.
+4. Enable the media type (it is imported disabled), then continue with [assigning it to a user](#step-5-assign-media-type-to-users) and [creating an action](#step-6-create-an-action) below.
 
 What the media type does for you: it validates the two parameters before sending, drops any macro Zabbix left unexpanded, skips acknowledgement updates (they would otherwise overwrite the alert summary), and turns HTTP errors into readable messages in the Zabbix action log (for example a 401 says the token was rejected). Use the **Test** button on the media type to check the connection: it creates a firing **Test Alert** in OpsiMate, which you resolve by hand.
 
@@ -64,7 +64,7 @@ What the media type does for you: it validates the two parameters before sending
 
 #### Step 1: Create a New Media Type
 
-1. In **Zabbix**, go to **Administration → Media types**.
+1. In **Zabbix**, go to **Alerts → Media types** (**Administration → Media types** on older versions).
 2. Click **Create media type**.
 3. Set the following:
    - **Name**: `OpsiMate`
@@ -147,9 +147,13 @@ Add the following parameters in the **Parameters** section of the media type:
 Set `zabbix_url` to your actual Zabbix server URL so alerts in OpsiMate can link back to Zabbix.
 :::
 
-### Step 4: Assign Media Type to Users
+#### Step 4: Add Message Templates
 
-1. Go to **Administration → Users**.
+In the media type's **Message templates** tab, add a **Problem** and a **Problem recovery** template. Zabbix does not send a notification through a media type that has no template for that event type, so without them neither the firing alert nor the recovery reaches OpsiMate. The default subject and message are fine: the script builds its payload from the parameters above, and the message only fills `alert_message`.
+
+### Step 5: Assign Media Type to Users
+
+1. Go to **Users → Users** (**Administration → Users** on older versions).
 2. Select the user that should receive notifications.
 3. Go to the **Media** tab.
 4. Click **Add** and select **OpsiMate** as the media type.
@@ -157,16 +161,30 @@ Set `zabbix_url` to your actual Zabbix server URL so alerts in OpsiMate can link
 6. Configure the severity levels you want to forward.
 7. Save the user.
 
-### Step 5: Create an Action
+### Step 6: Create an Action
 
-1. Go to **Configuration → Actions → Trigger actions**.
+1. Go to **Alerts → Actions → Trigger actions** (**Configuration → Actions → Trigger actions** on older versions).
 2. Create or edit an action.
-3. In the **Operations** tab, add an operation that sends a message via the **OpsiMate** media type, and a **Recovery operation** that does the same, so OpsiMate resolves the alert when the problem clears.
-4. Save the action.
+3. In the **Operations** tab, add an operation that sends a message to the user from Step 5 via the **OpsiMate** media type.
+4. In the **Recovery operations** tab, add the same operation.
+5. Save the action.
+
+:::warning Don't skip the recovery operation
+Zabbix runs **Operations** only when a problem starts. The message that tells OpsiMate the problem is over comes from **Recovery operations**. Without it the alert stays firing in OpsiMate after Zabbix has cleared it, and auto-resolve never happens.
+
+The recovery message carries the original problem's `{EVENT.ID}`, so OpsiMate matches it to the firing alert and resolves it.
+:::
+
+### Test it
+
+1. Trigger a test problem in Zabbix.
+2. Check the **Alerts** page in OpsiMate for the new alert.
+3. Resolve the problem in Zabbix.
+4. Check that the alert moved to the **Resolved** list in OpsiMate.
 
 ## Features
 
-- **Auto-resolve**: Alerts are automatically archived when resolved in Zabbix
+- **Auto-resolve**: Alerts are automatically resolved in OpsiMate when the problem is resolved in Zabbix (requires the [recovery operation](#step-6-create-an-action))
 - **Deep links**: Click alerts in OpsiMate to jump directly to Zabbix
 - **Rich tags**: Host, severity, and custom tags are preserved
 
