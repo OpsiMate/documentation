@@ -76,7 +76,7 @@ A webhook payload without an `incident` object — or one missing `incident_id`,
 ## Severity
 
 - Add a user label named `severity` to the alerting policy (**Policy → User labels**), for example `severity: critical`.
-- Allowed values are `critical`, `warning` and `info`. Common synonyms (`P1`, `error`, `high`, `disaster`, `low`, ...) are mapped automatically, case-insensitive.
+- Allowed values are `emergency`, `critical`, `warning` and `info`. Common synonyms (`P1`, `error`, `high`, `disaster`, `low`, ...) are mapped automatically, case-insensitive; only `emergency`, `fatal`, `p0` and `sev0` reach **emergency**, which puts the whole app in the [red state](../alerts/alert-management.md#emergency-alerts-and-the-red-state) while the alert fires.
 - Unknown or missing values → `warning`.
 
 ## Important Disclaimer

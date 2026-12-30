@@ -237,7 +237,7 @@ curl -X DELETE "https://your-opsimate-instance.com/api/v1/alerts/resolved/alert-
 | `startsAt` | string | Optional | ISO 8601 timestamp when the alert started |
 | `updatedAt` | string | Optional | ISO 8601 timestamp of the last update |
 | `endsAt` | string | Optional | ISO 8601 timestamp when the alert ended. Only read with `"status": "resolved"`. Defaults to now. |
-| `severity` | string | Optional | Free-form. Mapped onto `critical`, `warning` or `info`. Unknown or missing values become `warning`. |
+| `severity` | string | Optional | Free-form. Mapped onto `emergency`, `critical`, `warning` or `info` (see the [normalization table](../alerts/enrichments.md#severity-normalization)). Unknown or missing values become `warning`. `emergency` puts the app in the [red state](../alerts/alert-management.md#emergency-alerts-and-the-red-state) while the alert fires. |
 | `team` | string | Optional | Owning team. Falls back to a `team` tag. |
 | `fix` | string | Optional | Fix classification: `manual` or `auto` |
 | `links` | array | Optional | Up to 20 links, each `{ "label", "url", "icon"? }`. `icon` is an optional integration icon name, such as `grafana`. |

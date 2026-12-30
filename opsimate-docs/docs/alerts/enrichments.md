@@ -106,7 +106,7 @@ Each effect type is optional, but an enrichment must include at least one.
 
 Add or override labels on the alert. Existing keys are overwritten. The value can be a literal or a template, for example `owning_team={{label.team}}`.
 
-The key `severity` is treated specially. Its value is normalized to `critical`, `warning`, or `info`, and the alert's first-class severity is updated to match. Use this to reclassify alerts whose vendor sends a different word.
+The key `severity` is treated specially. Its value is normalized to `emergency`, `critical`, `warning`, or `info`, and the alert's first-class severity is updated to match. Use this to reclassify alerts whose vendor sends a different word — or to promote a pattern ("alert name contains *checkout down*") to **emergency**, which puts the whole app in the [red state](./alert-management.md#emergency-alerts-and-the-red-state) while it fires.
 
 ### Links to add
 
@@ -166,11 +166,12 @@ Rules are not reordered when a new one is created. If you want a new rule to run
 
 ## Severity normalization
 
-When an effect sets the key `severity`, its value is mapped to one of three levels. This is how vendor-specific words such as Zabbix's `Disaster` or Datadog's `error` collapse onto the same scale.
+When an effect sets the key `severity`, its value is mapped to one of four levels. This is how vendor-specific words such as Zabbix's `Disaster` or Datadog's `error` collapse onto the same scale. The same table applies at ingestion, to the severity an integration sends.
 
 | Level | Values that map to this level |
 | --- | --- |
-| **critical** | `critical`, `crit`, `disaster`, `emergency`, `fatal`, `error`, `high`, `p1` |
+| **emergency** | `emergency`, `fatal`, `p0`, `sev0` — only these; an integration's ordinary top level (`disaster`, `p1`) stays critical, so the red state is never a false alarm |
+| **critical** | `critical`, `crit`, `disaster`, `error`, `high`, `p1` |
 | **warning** | `warning`, `warn`, `average`, `moderate`, `medium`, `p2`, `p3` |
 | **info** | `info`, `information`, `informational`, `notice`, `low`, `ok`, `p4`, `p5` |
 
