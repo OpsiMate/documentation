@@ -93,7 +93,7 @@ Every `key:value` entry in `$TAGS` becomes an alert tag. Entries without exactly
 
 ### Severity
 
-- A `severity:critical` (or `severity:warning` / `severity:info`) tag on the monitor wins.
+- A `severity:critical` (or `severity:emergency` / `severity:warning` / `severity:info`) tag on the monitor wins. `emergency` puts the whole app in the [red state](../alerts/alert-management.md#emergency-alerts-and-the-red-state) while the alert fires.
 - Otherwise the monitor's priority (`$ALERT_PRIORITY`) is used: P1 → critical, P2–P3 → warning, P4–P5 → info.
 - Unknown or missing values → warning.
 

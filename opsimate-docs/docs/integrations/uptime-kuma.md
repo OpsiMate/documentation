@@ -90,8 +90,8 @@ When Uptime Kuma sends a webhook, OpsiMate maps the payload to an alert as follo
 
 ## Severity
 
-- Add a tag named `severity` to the monitor (**Edit monitor → Tags**) with the value `critical`, `warning` or `info`. A `severity` tag with no value counts as unrecognized, so the alert gets `warning`.
-- Allowed values are `critical`, `warning` and `info`. Common synonyms (`P1`, `error`, `high`, `disaster`, `low`, ...) are mapped automatically, case-insensitive.
+- Add a tag named `severity` to the monitor (**Edit monitor → Tags**) with the value `emergency`, `critical`, `warning` or `info`. A `severity` tag with no value counts as unrecognized, so the alert gets `warning`.
+- Allowed values are `emergency`, `critical`, `warning` and `info`. Common synonyms (`P1`, `error`, `high`, `disaster`, `low`, ...) are mapped automatically, case-insensitive; only `emergency`, `fatal`, `p0` and `sev0` reach **emergency**, which puts the whole app in the [red state](../alerts/alert-management.md#emergency-alerts-and-the-red-state) while the alert fires.
 - Unknown or missing values → `warning`.
 
 ## Important Disclaimer

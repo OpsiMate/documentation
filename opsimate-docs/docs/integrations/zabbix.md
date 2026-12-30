@@ -173,7 +173,7 @@ Set `zabbix_url` to your actual Zabbix server URL so alerts in OpsiMate can link
 ## Severity
 
 - Nothing to configure. The trigger's severity (`{TRIGGER.SEVERITY}`) is sent automatically: Disaster and High → `critical`, Average and Warning → `warning`, Information → `info`. Not classified is not a recognized value, so it becomes `warning`. The trigger severity always wins over a `severity` event tag.
-- Allowed values are `critical`, `warning` and `info`. Common synonyms (`P1`, `error`, `high`, `disaster`, `low`, ...) are mapped automatically, case-insensitive.
+- Allowed values are `emergency`, `critical`, `warning` and `info`. Common synonyms (`P1`, `error`, `high`, `disaster`, `low`, ...) are mapped automatically, case-insensitive; only `emergency`, `fatal`, `p0` and `sev0` reach **emergency**, which puts the whole app in the [red state](../alerts/alert-management.md#emergency-alerts-and-the-red-state) while the alert fires.
 - Unknown or missing values → `warning`.
 
 ## Important Disclaimer
