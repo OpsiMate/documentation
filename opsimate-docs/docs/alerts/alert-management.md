@@ -77,6 +77,20 @@ For a NOC wallboard, or when the table needs every pixel: the expand icon at the
 
 The page also asks the browser for its own full screen, so the browser's toolbars go too. To leave: the same icon (now a collapse glyph), **F**, or **Esc** with nothing open — if the browser is still in its full screen, the first Esc leaves that and the next one leaves the mode. Closing a dialog or a menu with Esc never leaves it. The choice is remembered per browser, so a wallboard that reloads comes back in full screen.
 
+## Emergency alerts and the red state
+
+Severity has four levels: **emergency**, **critical**, **warning** and **info**. Critical is where every integration's top level lands (Zabbix *Disaster*, a *P1*, Datadog *error*), so it cannot mean "the service is down" without false alarms. **Emergency** can: only the explicit words `emergency`, `fatal`, `p0` and `sev0` reach it, from an integration's payload, a [custom webhook](../integrations/custom-alerts.md), or an [enrichment rule](./enrichments.md) that promotes a pattern you choose.
+
+While any emergency alert is **firing and not silenced** (and not muted by a policy), OpsiMate is in the **red state**, on every page and in full screen:
+
+- a red band across the top: how many are firing, for how long, their names, and **Open the alerts**, which lands on the Alerts page with the advanced filter `severity = "emergency"` applied;
+- a red frame around the whole window and a red ring on the OpsiMate logo, readable from across a room;
+- the browser tab: the title starts with 🔴 EMERGENCY and the favicon turns red, so the state is seen from another tab.
+
+It cannot be dismissed. It ends when the alert resolves or someone **silences** it — silencing is the deliberate escape hatch. The band can be **collapsed** to a thin strip for 30 minutes per browser (the chevron at its right end); the strip still shows the count and the Open button, and the band comes back on its own.
+
+In the table, emergency alerts carry a siren icon and, with **Severity colors** on, a deeper red tint than critical. They sort first by severity, count first in the facets, and roll up as the worst severity of an incident.
+
 ## Grouping
 
 **Group by** organises the table into expandable groups. You group by the **columns shown in the table** — status, severity, source integration, alert name, owner, or any tag column — not by arbitrary fields inside the alert payload. Add a column to the table first if it isn't there.
